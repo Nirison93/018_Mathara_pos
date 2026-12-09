@@ -37,8 +37,8 @@ const updatePassword = () => {
     <section>
         <form @submit.prevent="updatePassword" class="space-y-6">
             <div>
-                <label class="block mb-2 text-sm font-semibold text-gray-700">
-                    Current Password <span class="text-red-500">*</span>
+                <label for="current_password" class="block mb-2 text-sm font-semibold text-gray-700 dark:text-gray-200">
+                    {{ $t('profile.current_password') }} <span class="text-red-500">*</span>
                 </label>
                 <div class="relative">
                     <input
@@ -46,9 +46,9 @@ const updatePassword = () => {
                         ref="currentPasswordInput"
                         v-model="form.current_password"
                         :type="showCurrentPassword ? 'text' : 'password'"
-                        class="w-full px-4 py-2.5 pr-10 bg-white border border-gray-300 rounded-[5px] text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
+                        class="w-full px-4 py-2.5 pr-10 bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-[5px] text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
                         autocomplete="current-password"
-                        placeholder="Enter current password"
+                        :placeholder="$t('profile.enter_current_password')"
                     />
                     <button
                         type="button"
@@ -97,8 +97,8 @@ const updatePassword = () => {
             </div>
 
             <div>
-                <label class="block mb-2 text-sm font-semibold text-gray-700">
-                    New Password <span class="text-red-500">*</span>
+                <label for="password" class="block mb-2 text-sm font-semibold text-gray-700 dark:text-gray-200">
+                    {{ $t('profile.new_password') }} <span class="text-red-500">*</span>
                 </label>
                 <div class="relative">
                     <input
@@ -106,9 +106,9 @@ const updatePassword = () => {
                         ref="passwordInput"
                         v-model="form.password"
                         :type="showNewPassword ? 'text' : 'password'"
-                        class="w-full px-4 py-2.5 pr-10 bg-white border border-gray-300 rounded-[5px] text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
+                        class="w-full px-4 py-2.5 pr-10 bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-[5px] text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
                         autocomplete="new-password"
-                        placeholder="Enter new password"
+                        :placeholder="$t('profile.enter_new_password')"
                     />
                     <button
                         type="button"
@@ -157,17 +157,17 @@ const updatePassword = () => {
             </div>
 
             <div>
-                <label class="block mb-2 text-sm font-semibold text-gray-700">
-                    Confirm Password <span class="text-red-500">*</span>
+                <label for="password_confirmation" class="block mb-2 text-sm font-semibold text-gray-700 dark:text-gray-200">
+                    {{ $t('profile.confirm_password') }} <span class="text-red-500">*</span>
                 </label>
                 <div class="relative">
                     <input
                         id="password_confirmation"
                         v-model="form.password_confirmation"
                         :type="showConfirmPassword ? 'text' : 'password'"
-                        class="w-full px-4 py-2.5 pr-10 bg-white border border-gray-300 rounded-[5px] text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
+                        class="w-full px-4 py-2.5 pr-10 bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-[5px] text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
                         autocomplete="new-password"
-                        placeholder="Confirm new password"
+                        :placeholder="$t('profile.confirm_new_password')"
                     />
                     <button
                         type="button"
@@ -219,9 +219,9 @@ const updatePassword = () => {
                 <button
                     type="submit"
                     :disabled="form.processing"
-                    class="px-8 py-3 rounded-[5px] font-medium text-sm bg-blue-600 text-white hover:bg-blue-700 hover:scale-105 transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100"
+                    class="px-6 py-2.5 rounded-lg font-medium text-sm bg-blue-600 text-white hover:bg-blue-700 transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
                 >
-                    Update Password
+                    {{ form.processing ? $t('common.processing') : $t('common.update') }}
                 </button>
 
                 <Transition
@@ -232,9 +232,9 @@ const updatePassword = () => {
                 >
                     <p
                         v-if="form.recentlySuccessful"
-                        class="text-sm text-green-600 font-medium"
+                        class="text-sm text-green-600 dark:text-green-400 font-medium"
                     >
-                        ✓ Password updated successfully
+                        ✓ {{ $t('profile.password_updated') }}
                     </p>
                 </Transition>
             </div>

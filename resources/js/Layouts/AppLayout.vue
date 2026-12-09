@@ -4,6 +4,7 @@ import { usePage } from "@inertiajs/vue3";
 import ResponsiveNavLink from "@/Components/ResponsiveNavLink.vue";
 import LanguageSwitcher from "@/Components/LanguageSwitcher.vue";
 import Modal from "@/Components/Modal.vue";
+import UpdatePasswordForm from "@/Pages/Profile/Partials/UpdatePasswordForm.vue";
 import { Link } from "@inertiajs/vue3";
 import { useI18n } from "vue-i18n";
 import { useDashboardNavigation } from "@/composables/useDashboardNavigation";
@@ -17,6 +18,7 @@ const showingNavigationDropdown = ref(false);
 const isDarkMode = ref(false);
 const { goToShopsTab } = useDashboardNavigation();
 const showShortcutsModal = ref(false);
+const showPasswordModal = ref(false);
 
 const applyTheme = (enabled) => {
   document.documentElement.classList.toggle("dark", enabled);
@@ -163,22 +165,26 @@ onMounted(() => {
                 </span>
               </button>
 
-              <!-- User Profile Display -->
-              <div
-                class="inline-flex items-center gap-2 h-9 px-3 rounded-lg border border-gray-200 bg-gradient-to-r from-white to-gray-50 shadow-sm dark:border-gray-600 dark:from-gray-800 dark:to-gray-700"
+              <!-- User Profile / Password Settings -->
+              <button
+                type="button"
+                @click="showPasswordModal = true"
+                :aria-label="$t('profile.update_password')"
+                aria-haspopup="dialog"
+                class="inline-flex items-center gap-2 h-9 px-3 rounded-lg border border-gray-200 bg-gradient-to-r from-white to-gray-50 shadow-sm transition-all duration-200 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 dark:border-gray-600 dark:from-gray-800 dark:to-gray-700 dark:focus:ring-offset-gray-900"
               >
-                <div
-                  class="flex items-center justify-center w-7 h-7 rounded-full bg-gradient-to-br from-blue-500 to-indigo-600 text-white font-bold text-xs shadow-md"
+                <span
+                  class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-gradient-to-br from-blue-500 to-indigo-600 text-white font-bold text-xs shadow-md"
                 >
                   {{ $page.props.auth.user.name.charAt(0).toUpperCase() }}
-                </div>
-                <div class="flex flex-col justify-center">
+                </span>
+                <span class="flex flex-col justify-center">
                   <span class="text-xs font-semibold text-gray-900 dark:text-white leading-tight">
                     {{ $page.props.auth.user.name }}
                   </span>
                   <span class="text-[10px] text-gray-500 dark:text-gray-300 leading-tight">{{ $t('nav.logged_in') }}</span>
-                </div>
-              </div>
+                </span>
+              </button>
 
               <!-- POS Button -->
               <Link
@@ -383,6 +389,26 @@ onMounted(() => {
         >
           Close
         </button>
+      </div>
+    </Modal>
+
+    <!-- Change Password Modal -->
+    <Modal :show="showPasswordModal" @close="showPasswordModal = false" max-width="md" :static-backdrop="false">
+      <div class="p-6 bg-white dark:bg-gray-800">
+        <div class="flex items-center justify-between mb-5">
+          <h2 class="text-lg font-bold text-gray-900 dark:text-white">
+            {{ $t('profile.update_password') }}
+          </h2>
+          <button
+            type="button"
+            @click="showPasswordModal = false"
+            :aria-label="$t('common.close')"
+            class="text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 text-xl leading-none"
+          >
+            ✕
+          </button>
+        </div>
+        <UpdatePasswordForm />
       </div>
     </Modal>
   </div>

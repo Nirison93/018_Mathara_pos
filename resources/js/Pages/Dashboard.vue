@@ -229,7 +229,7 @@ onMounted(() => {
             <div class="text-sm text-gray-600">{{ $t('discounts.manage') }}</div>
           </Link>
 
-          <Link
+          <!-- <Link
             v-if="[0, 1, 3].includes($page.props.auth.user.role)"
             :href="route('taxes.index')"
             class="group bg-white p-5 rounded-xl border border-gray-200 shadow-sm hover:shadow-xl hover:border-gray-300 hover:-translate-y-0.5 transition-all duration-300"
@@ -237,7 +237,7 @@ onMounted(() => {
             <div class="text-3xl mb-3">📊</div>
             <div class="font-semibold text-gray-900 mb-1">{{ $t('taxes.title') }}</div>
             <div class="text-sm text-gray-600">{{ $t('taxes.manage') }}</div>
-          </Link>
+          </Link> -->
 
           <Link
             v-if="[0, 1, 2].includes($page.props.auth.user.role)"
@@ -371,7 +371,7 @@ onMounted(() => {
             <div class="text-sm text-gray-600">{{ $t('reports.cash_drawer_desc') }}</div>
           </Link>
 
-          <Link
+          <!-- <Link
             v-if="[0, 1, 3].includes($page.props.auth.user.role)"
             :href="route('reports.product-movements')"
             class="group bg-white p-5 rounded-xl border border-gray-200 shadow-sm hover:shadow-xl hover:border-gray-300 hover:-translate-y-0.5 transition-all duration-300"
@@ -379,7 +379,7 @@ onMounted(() => {
             <div class="text-3xl mb-3">🔀</div>
             <div class="font-semibold text-gray-900 mb-1">{{ $t('reports.product_movements') }}</div>
             <div class="text-sm text-gray-600">{{ $t('reports.product_movements_desc') }}</div>
-          </Link>
+          </Link> -->
 
           <Link
             v-if="[0, 1, 3].includes($page.props.auth.user.role)"
@@ -401,7 +401,7 @@ onMounted(() => {
             <div class="text-sm text-gray-600">{{ $t('reports.activity_log_desc') }}</div>
           </Link> -->
 
-          <Link
+          <!-- <Link
             v-if="[0].includes($page.props.auth.user.role)"
             :href="route('reports.sync')"
             class="group bg-white p-5 rounded-xl border border-gray-200 shadow-sm hover:shadow-xl hover:border-gray-300 hover:-translate-y-0.5 transition-all duration-300"
@@ -409,7 +409,7 @@ onMounted(() => {
             <div class="text-3xl mb-3">🔄</div>
             <div class="font-semibold text-gray-900 mb-1">{{ $t('reports.sync_report') }}</div>
             <div class="text-sm text-gray-600">{{ $t('reports.sync_report_desc') }}</div>
-          </Link>
+          </Link> -->
         </div>
       </div>
 
@@ -431,14 +431,14 @@ onMounted(() => {
             <div class="text-sm text-gray-600">{{ $t('settings.app_settings_configure') }}</div>
           </Link>
 
-          <Link
+          <!-- <Link
             :href="route('settings.sync')"
             class="group bg-white p-5 rounded-xl border border-gray-200 shadow-sm hover:shadow-xl hover:border-gray-300 hover:-translate-y-0.5 transition-all duration-300"
           >
             <div class="text-3xl mb-3">🔄</div>
             <div class="font-semibold text-gray-900 mb-1">{{ $t('settings.sync_settings') }}</div>
             <div class="text-sm text-gray-600">{{ $t('settings.sync_settings_desc') }}</div>
-          </Link>
+          </Link> -->
 
           <!-- <Link
             v-if="![1].includes($page.props.auth.user.role)"
@@ -459,14 +459,14 @@ onMounted(() => {
             <div class="text-sm text-gray-600">{{ $t('settings.bill_settings_desc') }}</div>
           </Link>
 
-          <Link
+          <!-- <Link
             :href="route('import-export')"
             class="group bg-white p-5 rounded-xl border border-gray-200 shadow-sm hover:shadow-xl hover:border-gray-300 hover:-translate-y-0.5 transition-all duration-300"
           >
             <div class="text-3xl mb-3">📁</div>
             <div class="font-semibold text-gray-900 mb-1">{{ $t('settings.import_export') }}</div>
             <div class="text-sm text-gray-600">{{ $t('settings.import_export_desc') }}</div>
-          </Link>
+          </Link> -->
         </div>
       </div>
     </div>
