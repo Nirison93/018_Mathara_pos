@@ -130,7 +130,7 @@
             </div>
 
             <!-- Status -->
-            <div>
+            <!-- <div>
               <label class="block mb-2 text-sm font-medium text-gray-700">{{ $t('fields.status') }}</label>
               <select
                 v-model="form.status"
@@ -139,7 +139,8 @@
                 <option value="1">{{ $t('fields.active') }}</option>
                 <option value="0">{{ $t('fields.inactive') }}</option>
               </select>
-            </div>
+            </div> -->
+
           </div>
         </div>
 
@@ -211,7 +212,7 @@
             </div>
 
              <!-- Tax -->
-            <div>
+            <!-- <div>
               <label class="block mb-2 text-sm font-medium text-gray-700">{{ $t('fields.tax') }}</label>
               <div class="flex gap-2">
                 <select
@@ -245,7 +246,7 @@
                   </svg>
                 </button>
               </div>
-            </div>
+            </div> -->
             <!-- Discount -->
             <div>
               <label class="block mb-2 text-sm font-medium text-gray-700"
